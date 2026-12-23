@@ -1,59 +1,53 @@
 <div align="center">
 
-<img src="assets/tray.png" width="84" alt="DropShelf icon" />
+<img src="assets/tray.png" width="80" alt="DropShelf" />
 
 # DropShelf
 
-**A tactile floating shelf for files in transit on Windows.**
+**A floating file shelf for Windows so you stop juggling five Explorer windows.**
 
-Gather scattered files and folders from anywhere on your PC, preview or zip them on a floating always-on-top shelf, and drag the entire group out in one gesture — without copying or moving a single original.
+Drop stuff from different folders onto one always-on-top ledge, check or zip what you grabbed, then drag the whole batch out at once. Your original files never get copied or moved while they sit on the shelf.
 
-![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D4?style=flat-square&logo=windows)
-![Zero-Copy](https://img.shields.io/badge/Staging-Zero--Copy-e8762c?style=flat-square)
-![Local Only](https://img.shields.io/badge/Privacy-100%25%20Local-337d5c?style=flat-square)
-![MIT License](https://img.shields.io/badge/License-MIT-585c63?style=flat-square)
+[![DropShelf demo preview](assets/demo.gif)](https://github.com/THACKER2022/DropShelf/releases/download/v0.1.0/DropShelf-Demo.mp4)
 
-<br />
-
-![DropShelf live demo](assets/demo.gif)
+**[Watch the full 1080p 60fps demo video with sound (MP4)](https://github.com/THACKER2022/DropShelf/releases/download/v0.1.0/DropShelf-Demo.mp4)**
 
 </div>
 
 ---
 
-## What It Is
+## What it does
 
-**`DropShelf`** is a lightweight Windows desktop utility built with Electron, React, TypeScript, and zero runtime bloat. Think of it as a physical desktop ledge that floats above your apps whenever you press `Ctrl+Alt+Space`:
+Say you're putting a project together and you need a photo from `Downloads`, a sound file from another drive, a folder of clips, and a spreadsheet. Instead of dragging them one by one or copying them into a temp folder, hit `Ctrl+Alt+Space`. DropShelf pops up right near your cursor.
 
-- Pulling photos from `Downloads`, audio from a project drive, a brief from `Documents`, and a folder of clips? Drop them onto DropShelf once, navigate to your destination app, select what you need, and drag them all over in a single handoff.
-- Original files stay right where you left them. **Remove** and **Clear** only clear the shelf — never your disk.
+Drop everything onto it, switch to whatever app you're using, select what you want, and drag the group out in one go. Remove and Clear only take items off the shelf, never off your hard drive.
 
-## Highlights
+## What's inside
 
-- **Tactile default look** — Opens at **2 rows**, **115% UI scale**, and **4 slots wide** (`506×378` DIP) in the refined **Studio** skin with seamless full-width recessed ledges and a quiet pill drag handle.
-- **16+ bespoke file-type icons** — Distinct physical artwork for folders, photos (live thumbnails), audio, video, PDFs, Word docs, spreadsheets, slide decks, archives (`ZIP`/`7Z`/`RAR`), source code (`TSX`/`PY`/`JSON`), vector/design (`SVG`/`FIG`/`PSD`), 3D models (`GLB`/`OBJ`/`BLEND`), databases (`SQL`/`SQLITE`), executables (`EXE`/`MSI`), fonts (`TTF`/`OTF`), notebooks (`MD`/`EPUB`), plain text, and unavailable items.
-- **Inline Quick Look (`Space` or double-click)** — Preview images (up to 512 px), text excerpts (first 4 KB with line counts), and top-level folder contents without leaving the shelf. Step through items with `←` / `→` or the built-in pager.
-- **Zero-dependency ZIP export** — Select 2+ items (or right-click any item) to bundle files and folders into a standard UTF-8 DEFLATE `.zip` archive with duplicate-name protection.
-- **Badged multi-drag** — Grab any selected item to hand off the full group in shelf order, complete with a live count pill stamped onto the native drag icon.
-- **Deep customization & built-in Guide** — 4-tab **Settings & Guide** (`Ctrl+,`):
-  - **Appearance**: 4 skins (`Studio`, `Obsidian`, `Frosted`, `Warm`), System/Dark/Light theme, 6 accents (`Ember`, `Slate`, `Sage`, `Violet`, `Ochre`, `Graphite`), UI scale (`85%`–`130%`), `1`–`3` stacked rows, `Comfy`/`Compact` density, `Soft`/`Sharp` corners, unfocused opacity (`100%`–`70%`), width slider (`340`–`960` DIP), and toggles for thumbnails, total size, folder hints, and type badges.
-  - **Behavior**: Open position (`Cursor`, `Remember`, `Center`, `Right`), one-click window snap, double-click action (`Quick Look`, `Open`, `Reveal`, `Off`), after-drag behavior (`Keep`, `Deselect`, `Hide`), motion (`System`, `Subtle`, `Reduced`), default sort, idle auto-clear, always-on-top pinning, hide on blur, and confirm clear.
-  - **Shelves**: Custom global toggle shortcut recorder and up to **4 named in-memory shelves** (`Ctrl+1–4`).
-  - **Guide**: Built-in visual walkthrough, shortcut reference, and privacy summary right inside the app.
-- **Smart everyday helpers** — Explicit `Ctrl+V` clipboard file paste (zero polling), `Ctrl+C` copy paths, `Ctrl+F` search with type filter chips, duplicate-filename parent-folder hints, 10-step undo/redo (`Ctrl+Z` / `Ctrl+Y`), `Alt+←/→` reordering, header Pin toggle (`Ctrl+P`), `Clean missing`, and rich right-click menus.
-- **Private by design** — Only UI preferences (and optional last window coordinates) are written locally to `preferences.json`. File paths, thumbnails, and preview snippets stay strictly in memory until you quit, with zero telemetry or network runtime calls.
+- **2-row Studio default** at 115% scale and 4 slots wide (`506×378`), with left, right, bottom, and corner drag resizing (`1` to `3` rows).
+- **16+ distinct file icons** for folders, photos (with live thumbnails), audio, video, PDFs, Word docs, spreadsheets, slide decks, zips/archives, source code, vector/design files, 3D models, databases, executables, fonts, notebooks, and plain text.
+- **Quick Look (`Space` or double-click)** to check images, text files (first 4 KB with line counts), and top-level folder contents without leaving the shelf. Use `←` and `→` to step through items.
+- **ZIP export** right from the shelf. Select 2+ items (or right-click one) to pack them into a UTF-8 `.zip` file.
+- **Badged group drag** with a live count pill stamped onto the drag icon when moving multiple files out.
+- **4-tab Settings & Guide (`Ctrl+,`)** with larger, readable text:
+  - **Appearance**: `Studio`, `Obsidian`, `Frosted`, and `Warm` skins, System/Dark/Light theme, 6 accents (`Ember`, `Slate`, `Sage`, `Violet`, `Ochre`, `Graphite`), `85%`–`130%` scale, `Comfy`/`Compact` density, `Soft`/`Sharp` corners, unfocused opacity, width slider, and toggles for thumbnails, sizes, folder hints, and badges.
+  - **Behavior**: open near cursor/center/right/remembered spot, window snap presets, double-click action, after-drag action (`Keep`, `Deselect`, `Hide`), motion mode (`System`, `Subtle`, `Reduced`), default sort, idle auto-clear, pin on top, hide on blur, and clear confirmation.
+  - **Shelves**: change the global hotkey and keep up to 4 separate named shelves (`Ctrl+1–4`).
+  - **Guide**: quick in-app breakdown of how everything works, shortcuts, and privacy rules.
+- **Everyday stuff**: `Ctrl+V` to paste copied files (no background clipboard polling), `Ctrl+C` to copy paths, `Ctrl+F` search + type chips, duplicate-filename folder hints, 10-step undo/redo, `Alt+←/→` reordering, header Pin button (`Ctrl+P`), `Clean missing`, and right-click menus.
+- **Stays local**: only UI settings (and optional last window position) go into `preferences.json`. File paths, thumbnails, and preview snippets stay in memory until you quit. No telemetry, no accounts, no network calls at runtime.
 
-## Download (Windows x64)
+## Download
 
-Grab the latest portable build from [**Releases → v0.1.0**](https://github.com/THACKER2022/DropShelf/releases/tag/v0.1.0):
+Get the portable Windows x64 build from [Releases v0.1.0](https://github.com/THACKER2022/DropShelf/releases/tag/v0.1.0):
 
-1. Download **`DropShelf-win32-x64.zip`**.
-2. Extract the folder anywhere you like.
-3. Run **`DropShelf.exe`** (unsigned Windows x64 build — press `Ctrl+Alt+Space` or click the tray icon to toggle).
+1. Download `DropShelf-win32-x64.zip`.
+2. Unzip it anywhere.
+3. Run `DropShelf.exe` (it's unsigned, so Windows SmartScreen may pop up the first time).
 
-## Run from Source
+## Build from source
 
-Requires **Node.js 24.12+** and **npm** on Windows.
+You'll need **Node.js 24.12+** and **npm** on Windows.
 
 ```sh
 npm ci
@@ -61,65 +55,50 @@ npm run check
 npm start
 ```
 
-| Script | What it does |
-| --- | --- |
-| `npm run typecheck` | Runs strict TypeScript checks (`tsc --noEmit`) |
-| `npm test` | Runs the Node test suite (`52` unit and integration tests) |
-| `npm run build` | Bundles `main`, `preload`, and the shelf UI into `dist/` |
-| `npm run check` | Runs `typecheck`, `test`, and `build` together |
-| `npm start` | Builds and launches DropShelf via Electron |
-| `npm run package:win` | Creates an unsigned portable build at `out/DropShelf-win32-x64/DropShelf.exe` with the embedded multi-resolution DIB + PNG icon |
+- `npm run check` runs TypeScript (`tsc --noEmit`), all `52` Node tests, and builds `dist/`.
+- `npm run package:win` builds the portable folder at `out/DropShelf-win32-x64/DropShelf.exe` with the embedded multi-size Windows icon.
 
-## Keyboard Shortcuts
+## Shortcuts
 
-| Shortcut | Action |
+| Keys | What it does |
 | --- | --- |
-| `Ctrl+Alt+Space` | Show or hide the shelf (customizable in Settings) |
-| `Space` / Double-click | Open or close Quick Look preview |
-| `←` / `→` (in Quick Look) | Step to previous or next item |
+| `Ctrl+Alt+Space` | Show or hide DropShelf (changeable in Settings) |
+| `Space` / Double-click | Open or close Quick Look |
+| `←` / `→` in Quick Look | Previous or next item |
 | `Ctrl+,` | Open or close Settings & Guide |
-| `Ctrl+P` | Toggle always-on-top pin |
-| `Ctrl+O` | Add files via picker |
-| `Ctrl+V` | Paste files from clipboard |
-| `Ctrl+C` | Copy selected item paths |
-| `Ctrl+F` | Filter by name and type chips (`All`, `Photos`, `Docs`, `Media`, `Folders`) |
+| `Ctrl+P` | Pin or unpin always on top |
+| `Ctrl+O` | Pick files |
+| `Ctrl+V` | Paste copied files |
+| `Ctrl+C` | Copy selected paths |
+| `Ctrl+F` | Filter by name and file type |
 | `Ctrl+A` | Select all visible items |
-| `Ctrl+1`–`Ctrl+4` | Switch between named shelves |
-| `Arrow keys` / `Home` / `End` | Navigate focus across items |
-| `Alt+←` / `Alt+→` | Reorder focused item |
-| `Ctrl+Space` / `Ctrl+Enter` | Toggle focused item selection |
-| `Shift+Click` | Select a contiguous range |
-| `Delete` | Remove selected items from the shelf |
-| `Ctrl+Z` | Undo (up to 10 steps) |
-| `Ctrl+Y` / `Ctrl+Shift+Z` | Redo |
-| `Esc` | Cancel confirm, close Quick Look, filter, Settings, deselect, then hide |
+| `Ctrl+1`–`Ctrl+4` | Switch shelves |
+| `Alt+←` / `Alt+→` | Move focused item left or right |
+| `Ctrl+Space` / `Ctrl+Enter` | Toggle selection on focused item |
+| `Shift+Click` | Select a range |
+| `Delete` | Remove selection from the shelf |
+| `Ctrl+Z` / `Ctrl+Y` | Undo / redo (up to 10 steps) |
+| `Esc` | Step back out (confirm, Quick Look, filter, Settings, deselect, hide) |
 
-## Folder Structure
+## Folders
 
 ```text
 DropShelf/
-├── assets/          # App icon (app.ico, tray.png, tray.svg) and demo GIF
-├── scripts/         # esbuild bundler and Windows x64 packager with PE icon updater
+├── assets/     # App icons (app.ico, tray.png, tray.svg) and demo preview GIF
+├── scripts/    # Build bundler and Windows x64 packager
 ├── src/
-│   ├── core/        # Shared types, placement math, preferences, workspace & visibility state
-│   ├── desktop/     # Electron main process, preload bridge, clipboard parser, Quick Look reader, ZIP writer & drag-icon badge stamper
-│   └── shelf/       # React UI, skins, tactile file artwork, Quick Look panel, and 4-tab Settings & Guide
-├── test/            # Pure Node unit and integration tests
-├── package.json     # Scripts and dependencies
-├── tsconfig.json    # Strict TypeScript config
-└── LICENSE          # MIT License
+│   ├── core/      # Shared types, placement math, preferences, shelves & visibility
+│   ├── desktop/   # Electron main process, preload, clipboard, Quick Look, ZIP & drag icon badge
+│   └── shelf/     # React UI, skins, file artwork, Quick Look & Settings/Guide panels
+├── test/       # Node test suite
+└── LICENSE     # MIT
 ```
 
-## Notes & Boundaries
+## Notes
 
-- **Remove** and **Clear** never delete files from disk. The destination app decides whether a drag copies, moves, or rejects files, and entries stay on the shelf afterward even if a transfer is canceled.
-- Hiding keeps your session alive in memory; **Quit DropShelf** in the system tray clears it.
-- DropShelf is a portable unsigned Windows x64 build. SmartScreen may show an unknown-publisher notice on first launch.
-
-## License
-
-Released under the [MIT License](LICENSE).
+- Removing or clearing items never deletes your actual files. Hiding keeps the shelf loaded; **Quit DropShelf** in the tray clears everything from memory.
+- Licensed under [MIT](LICENSE).
 
 ---
 
-This project is created with the help of AI.
+This project was created with the help of AI, because I was trying to rush it out as soon as I could for everyone.
