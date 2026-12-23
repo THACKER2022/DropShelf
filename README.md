@@ -1,3 +1,5 @@
+<img src="assets/tray.png" width="72" alt="DropShelf" />
+
 # DropShelf
 
 Collect files from different folders and drag them into another app together.
