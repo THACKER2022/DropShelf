@@ -70,7 +70,7 @@ test('a missing item stays removable and recovers when its path returns', async 
   assert.equal(record.path, file)
 })
 
-test('normalizePath and pathKey preserve casing while normalizing separators', () => {
+test('Windows path keys ignore case while display paths preserve it', () => {
   assert.equal(normalizePath('C:/Dir/Rushes/', 'win32'), 'C:\\Dir\\Rushes')
   assert.equal(normalizePath('C:\\', 'win32'), 'C:\\')
   assert.equal(pathKey('C:\\Dir\\Notes.TXT', 'win32'), 'c:\\dir\\notes.txt')

@@ -55,7 +55,7 @@ export function QuickLook({
       {!loading && peek?.missing && (
         <div className="peek-fallback">
           <span className="art-scale"><Artwork item={{ ...item, missing: true }} /></span>
-          <span>File is unavailable at its original location.</span>
+          <span>Can’t find this item in its original folder.</span>
         </div>
       )}
 
@@ -93,7 +93,7 @@ export function QuickLook({
         !peek?.childNames && (
         <div className="peek-fallback">
           <span className="art-scale"><Artwork item={item} /></span>
-          <span>{peek?.binary ? 'Binary file — no text preview.' : 'Use Open to view in the default app.'}</span>
+          <span>{peek?.binary ? 'No text preview available.' : 'Choose Open to view this file.'}</span>
         </div>
       )}
     </div>

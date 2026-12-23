@@ -116,7 +116,7 @@ export function connectShelf(
       idleTimer = undefined
       if (workspace.clearAll()) {
         publish()
-        note('Cleared idle shelf')
+        note('Cleared all shelves after inactivity')
       }
     }, minutes * 60_000)
   }
@@ -153,7 +153,7 @@ export function connectShelf(
         item.preview = image.toDataURL()
         publish()
       } catch {
-        // The file glyph remains usable when the shell has no thumbnail.
+        // Keep the file icon if Windows cannot supply a thumbnail.
       } finally {
         pending.delete(ref)
       }
@@ -257,14 +257,14 @@ export function connectShelf(
     workspace.active.collection.remove(missingIds)
     publish()
     touchIdleTimer()
-    note('Cleared unavailable items')
+    note('Removed missing items from shelf')
   }
 
   async function compressZip(ids: unknown) {
     if (choosing) return
     const refs = workspace.active.collection.resolve(ids)
     if (refs.length === 0) return
-    if (refs.some(ref => ref.item.missing)) return note('Check unavailable items')
+    if (refs.some(ref => ref.item.missing)) return note('Some files are unavailable')
     const first = refs[0]
     if (!first) return
     choosing = true
@@ -340,7 +340,7 @@ export function connectShelf(
     const files = refs.map(ref => ref.path)
     const first = files[0]
     if (!first || refs.some(ref => ref.item.missing)) {
-      note('Check unavailable items')
+      note('Some files are unavailable')
       emit('drag-end')
       void recheck()
       return
@@ -348,7 +348,7 @@ export function connectShelf(
     draggingOut = true
     let started = false
     try {
-      // The native drag must start inside the gesture. It gives no destination receipt.
+      // Start the drag during the gesture. The destination never confirms a drop here.
       view.startDrag({ file: first, files, icon: dragIconForCount(files.length) })
       started = true
       touchIdleTimer()
@@ -468,7 +468,7 @@ export function connectShelf(
           {
             label: 'Sort by',
             submenu: [
-              { label: 'Added order', type: 'radio', checked: prefs.sortBy === 'added', click: () => applySort('added') },
+              { label: 'Manual', type: 'radio', checked: prefs.sortBy === 'added', click: () => applySort('added') },
               { label: 'Name', type: 'radio', checked: prefs.sortBy === 'name', click: () => applySort('name') },
               { label: 'Type', type: 'radio', checked: prefs.sortBy === 'type', click: () => applySort('type') },
               { label: 'Size', type: 'radio', checked: prefs.sortBy === 'size', click: () => applySort('size') }
@@ -504,7 +504,7 @@ export function connectShelf(
             ]
           },
           ...(activeCollection.entries.some(entry => entry.item.missing)
-            ? [{ label: 'Remove unavailable', click: () => removeMissing() }]
+            ? [{ label: 'Remove missing items', click: () => removeMissing() }]
             : []),
           {
             label: 'Clear shelf',

@@ -77,18 +77,26 @@ test('selectRange handles forward, reverse, and missing anchor selections', () =
   assert.deepEqual(selectRange(items, 'missing', 'c'), ['c'])
 })
 
-test('multi-step undo/redo, reorder, moveToShelf, and computeNameHints work cleanly', () => {
+function sampleWorkspace() {
   const ws = new Workspace('posix')
   ws.active.collection.add([
     { path: '/A/Notes.txt', item: { id: 'a', name: 'Notes.txt', kind: 'file', bytes: 10 } },
     { path: '/B/Notes.txt', item: { id: 'b', name: 'Notes.txt', kind: 'file', bytes: 20 } },
     { path: '/C/Clip.mp4', item: { id: 'c', name: 'Clip.mp4', kind: 'video', bytes: 30 } }
   ])
+  return ws
+}
+
+test('only repeated filenames get parent folder labels', () => {
+  const ws = sampleWorkspace()
   const hints = computeNameHints(ws.active.collection.entries)
   assert.equal(hints.get('a'), 'A')
   assert.equal(hints.get('b'), 'B')
   assert.equal(hints.get('c'), undefined)
+})
 
+test('undo and redo restore the order before and after a move', () => {
+  const ws = sampleWorkspace()
   assert.equal(ws.moveActiveItem('b', -1), true)
   assert.deepEqual(ws.active.collection.snapshot().items.map(i => i.id), ['b', 'a', 'c'])
   ws.active.collection.remove(['c'])
@@ -100,7 +108,11 @@ test('multi-step undo/redo, reorder, moveToShelf, and computeNameHints work clea
   assert.deepEqual(ws.active.collection.snapshot().items.map(i => i.id), ['a', 'b', 'c'])
   ws.active.collection.redo()
   assert.deepEqual(ws.active.collection.snapshot().items.map(i => i.id), ['b', 'a', 'c'])
+})
 
+test('moving a file to another shelf preserves the order of the remaining files', () => {
+  const ws = sampleWorkspace()
+  ws.moveActiveItem('b', -1)
   const dest = ws.create('Export')
   ws.switchTo('main')
   const result = ws.moveToShelf(['c'], dest.id)

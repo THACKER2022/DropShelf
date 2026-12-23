@@ -94,7 +94,7 @@ test('sanitizePreferences clamps scale and width and preserves valid extended pr
   assert.deepEqual(clean.lastPosition, { x: -120, y: 43 })
 })
 
-test('widthForSlots handles comfortable and compact densities cleanly', () => {
+test('slot width follows the selected density', () => {
   assert.equal(widthForSlots(4, 1), 440)
   assert.equal(widthForSlots(4, 1.15), 506)
   assert.equal(widthForSlots(6, 1), 646)

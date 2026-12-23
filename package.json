@@ -4,7 +4,7 @@
   "version": "0.1.0-dev.0",
   "private": true,
   "type": "module",
-  "description": "A floating shelf for files in transit.",
+  "description": "Collect files from different folders and drag them out together on Windows.",
   "main": "dist/main.cjs",
   "engines": { "node": ">=24.12.0" },
   "scripts": {

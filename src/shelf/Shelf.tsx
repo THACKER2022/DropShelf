@@ -431,7 +431,7 @@ export function Shelf({ bridge }: { bridge: ShelfBridge }) {
       : `${count} ${count === 1 ? 'item' : 'items'}`
 
   const description = settingsOpen
-    ? 'Preferences stay local'
+    ? 'Settings save automatically'
     : peekItem
       ? 'Space to close · ←/→ browse'
       : items.length
@@ -777,8 +777,8 @@ export function Shelf({ bridge }: { bridge: ShelfBridge }) {
       ) : (
         <>
           {missingCount > 0 && (
-            <button title="Remove unavailable items" onClick={() => bridge.removeMissing?.()}>
-              Clean missing
+            <button title="Remove missing items from this shelf" onClick={() => bridge.removeMissing?.()}>
+              Remove missing
             </button>
           )}
           {items.length >= 5 && !filterOpen && (

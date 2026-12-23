@@ -152,9 +152,8 @@
   min-width: 0;
 }
 .switch-cell > span {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.25;
+  text-wrap: balance;
 }
 .shelf .toggle {
   width: calc(32px * var(--s));

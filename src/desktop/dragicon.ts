@@ -1,4 +1,4 @@
-// Crisp 3x5 bitmap numerals for stamping transfer counts onto the native drag icon.
+// Draw the count without relying on a system font.
 const digits: Record<string, string[]> = {
   '0': ['111', '101', '101', '101', '111'],
   '1': ['010', '110', '010', '010', '111'],
@@ -60,7 +60,6 @@ export function stampCountBadge(
   const top = 1
   const radius = Math.floor(pillH / 2)
 
-  // Draw 1px dark outline + ember pill fill.
   for (let y = top - 1; y <= top + pillH; y++) {
     for (let x = left - 1; x <= left + pillW; x++) {
       const cx = Math.max(left + radius, Math.min(x, left + pillW - 1 - radius))
@@ -74,7 +73,6 @@ export function stampCountBadge(
     }
   }
 
-  // Draw white crisp pixel numerals.
   let cursorX = left + padX
   const cursorY = top + padY
   for (const ch of label) {

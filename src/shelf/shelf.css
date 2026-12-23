@@ -16,7 +16,7 @@ body { margin: 0; background: transparent; overflow: hidden }
   --inner-radius: calc(12px * var(--s));
 
   color-scheme: light dark;
-  /* Modern default "studio" skin: machined slate-graphite dark / alabaster light */
+  /* Studio */
   --ink: light-dark(#1e2024, #f4f4f2);
   --dim: light-dark(#585c63, #b6b8be);
   --edge: light-dark(#ffffffe8, #ffffff2c);

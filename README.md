@@ -1,45 +1,57 @@
-<div align="center">
-
-<img src="assets/tray.png" width="80" alt="DropShelf" />
-
 # DropShelf
 
-**A floating file shelf for Windows so you don't have to juggle five Explorer windows.**
+Collect files from different folders and drag them into another app together.
 
-Drop files from different folders onto one always-on-top shelf, check or zip what you grabbed, then drag them all out together. Your original files stay right where they are.
+[Download for Windows x64](https://github.com/THACKER2022/DropShelf/releases/download/v0.1.1/DropShelf-win32-x64.zip) · [Release notes](https://github.com/THACKER2022/DropShelf/releases/tag/v0.1.1) · [MIT license](LICENSE)
 
-![DropShelf demo](assets/demo.gif)
+![Files from several folders land on the shelf. Three selected files are dragged into a video editor.](assets/demo.gif)
 
-</div>
+## Try it
 
----
+Extract the ZIP and run `DropShelf.exe`. The build is unsigned, so Windows may show a SmartScreen warning.
 
-## What it does
+Press **Ctrl+Alt+Space** to bring the shelf to your cursor. Drop a photo from Downloads onto it, then go find the voiceover. Once both are on the shelf, press **Ctrl+A** and drag either one into your editor.
 
-Say you're pulling stuff together from a few different places: a photo from `Downloads`, an audio clip from another drive, a folder of videos, and a spreadsheet. Instead of dragging them one at a time or copying everything into a throwaway folder, hit `Ctrl+Alt+Space` and DropShelf pops up near your mouse.
+DropShelf remembers where each file is. Adding a file doesn't make a copy, and clearing the shelf never deletes the original. When you drag out, the receiving app decides whether to copy or move the files.
 
-Drop everything onto it, switch to whatever app you're working in, pick what you want, and drag the batch straight in. Removing or clearing items only takes them off the shelf, never off your hard drive.
+**X** hides the shelf. **Quit DropShelf** in the tray menu empties all shelves. Your settings carry over to the next session. DropShelf works offline and needs no account.
 
-## What's inside
+## A few useful details
 
-- **Resizable layout**: starts with 2 rows and 4 slots wide. You can drag the edges or corners to resize it (1 to 3 rows), or change the scale and width in Settings.
-- **Easy to scan**: photos show real thumbnails, and other file types (folders, audio, video, docs, spreadsheets, zips, code, design files, etc.) get their own icons so you can tell them apart fast.
-- **Quick Look (`Space` or double-click)**: preview images, read text files, or peek inside folders without leaving the shelf. Use `←` and `→` to step through items.
-- **Zip on the spot**: select a few items (or right-click one) to pack them into a `.zip` file right from the shelf.
-- **Group drag**: select multiple files and drag them out together; the drag icon shows how many you're moving.
-- **Settings & built-in Guide (`Ctrl+,`)**: change skins (`Studio`, `Obsidian`, `Frosted`, `Warm`), theme, accent color, scale, density, corner style, opacity, and how the window opens or behaves. You can also change the global hotkey, keep up to 4 separate shelves (`Ctrl+1`–`Ctrl+4`), and check the Guide tab anytime if you forget a shortcut.
-- **Everyday tools**: paste copied files (`Ctrl+V`), copy paths (`Ctrl+C`), filter by name or type (`Ctrl+F`), reorder items (`Alt+←`/`Alt+→`), undo/redo (`Ctrl+Z`/`Ctrl+Y`), pin on top (`Ctrl+P`), and clean up missing files if something was moved.
-- **Completely local**: no accounts, no telemetry, and no network calls. Only your preferences are saved to disk; everything on the shelf stays in memory until you quit.
+- If two files have the same name, DropShelf shows their parent folders under the filenames.
+- Select an item and press **Space** to preview a photo, read the start of a text file or look inside a folder. Use **←** and **→** to browse.
+- Select two or more items and click **Zip**. Choose where to save the archive. DropShelf adds it to the shelf if there's room. ZIP export supports up to 500 files and 128 MiB of input.
+- Keep separate shelves for different projects. Open **Settings → Shelves** to create up to four, with 64 items each. You can also change the shortcut there.
 
-## Download
+<details>
+<summary>Keyboard shortcuts</summary>
 
-Grab `DropShelf-win32-x64.zip` from [Releases v0.1.0](https://github.com/THACKER2022/DropShelf/releases/tag/v0.1.0), unzip it anywhere, and run `DropShelf.exe`.
+| Keys | Action |
+| --- | --- |
+| `Ctrl+Alt+Space` | Show or hide DropShelf |
+| `Ctrl+,` | Open or close Settings |
+| `Ctrl+P` | Toggle always on top |
+| `Ctrl+1` to `Ctrl+4` | Switch shelves |
+| `Ctrl+O` | Browse for files |
+| `Ctrl+V` | Paste files copied in Explorer |
+| `Ctrl+C` | Copy selected paths |
+| `Ctrl+F` | Filter by name or type |
+| `Ctrl+A` | Select all visible items |
+| `Ctrl+Click` | Add or remove one item from the selection |
+| `Shift+Click` | Select a range |
+| `Ctrl+Space` or `Ctrl+Enter` | Toggle the focused item |
+| `Alt+←` or `Alt+→` | Reorder the focused item |
+| `Space` | Open or close Quick Look |
+| `←` or `→` | Browse items in Quick Look |
+| `Delete` | Remove selected items from the shelf |
+| `Ctrl+Z` or `Ctrl+Y` | Undo or redo |
+| `Esc` | Back out of the current view, deselect or hide |
 
-Since the build isn't code-signed, Windows SmartScreen will probably show a warning the first time you open it.
+</details>
 
 ## Build from source
 
-Requires **Node.js 24+** on Windows.
+Use Node.js 24.12 or later on Windows.
 
 ```sh
 npm ci
@@ -47,50 +59,7 @@ npm run check
 npm start
 ```
 
-- `npm run check` runs TypeScript checks, unit tests, and builds `dist/`.
-- `npm run package:win` packages the portable Windows build into `out/DropShelf-win32-x64/DropShelf.exe`.
-
-## Shortcuts
-
-| Keys | What it does |
-| --- | --- |
-| `Ctrl+Alt+Space` | Show or hide DropShelf (changeable in Settings) |
-| `Space` / Double-click | Open or close Quick Look |
-| `←` / `→` in Quick Look | Previous or next item |
-| `Ctrl+,` | Open or close Settings & Guide |
-| `Ctrl+P` | Pin or unpin always on top |
-| `Ctrl+O` | Pick files |
-| `Ctrl+V` | Paste copied files |
-| `Ctrl+C` | Copy selected paths |
-| `Ctrl+F` | Filter by name or file type |
-| `Ctrl+A` | Select all visible items |
-| `Ctrl+1`–`Ctrl+4` | Switch shelves |
-| `Alt+←` / `Alt+→` | Move focused item left or right |
-| `Ctrl+Space` / `Ctrl+Enter` | Toggle selection on focused item |
-| `Shift+Click` | Select a range |
-| `Delete` | Remove selection from the shelf |
-| `Ctrl+Z` / `Ctrl+Y` | Undo or redo |
-| `Esc` | Close the active panel, clear selection, or hide |
-
-## Folders
-
-```text
-DropShelf/
-├── assets/     # App icons and the demo preview
-├── scripts/    # Build and Windows packaging scripts
-├── src/
-│   ├── core/      # Shelf logic, window placement, and settings
-│   ├── desktop/   # Electron main process, clipboard, Quick Look, and ZIP export
-│   └── shelf/     # UI, skins, file icons, Quick Look, and Settings/Guide
-├── test/       # Unit tests
-└── LICENSE     # MIT
-```
-
-## Notes
-
-- Removing or clearing items never deletes your actual files. Hiding the window keeps your shelf loaded; quitting from the tray clears everything from memory.
-- Licensed under [MIT](LICENSE).
-
----
+`npm run check` checks types, runs the tests and builds the app.
+After the first launch, quit from the tray and run `npm run package:win` on Windows x64 to create the portable build in `out/DropShelf-win32-x64/`.
 
 This project was created with the help of AI, because I was trying to rush it out as soon as I could for everyone.

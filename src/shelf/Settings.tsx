@@ -45,23 +45,23 @@ const snapChoices: Array<{ preset: SnapPreset; label: string }> = [
 const guideCards = [
   {
     num: '1',
-    title: 'Collect files',
-    body: 'Drop from Explorer, press Ctrl+V to paste copied files, or click + to browse.'
+    title: 'Add files',
+    body: 'Drag files from Explorer, paste with Ctrl+V or click + to browse.'
   },
   {
     num: '2',
-    title: 'Select & Quick Look',
-    body: 'Ctrl+Click toggles, Shift+Click selects ranges. Double-click or press Space to preview.'
+    title: 'Check a file',
+    body: 'Select a file and press Space. Use ← and → to browse.'
   },
   {
     num: '3',
-    title: 'Drag out or Zip',
-    body: 'Drag any selected item to hand off the group. Select 2+ items to bundle as a ZIP.'
+    title: 'Drag several files',
+    body: 'Ctrl-click the files you want, then drag any one of them to grab the group.'
   },
   {
     num: '4',
-    title: 'Resize & Organize',
-    body: 'Drag any edge to resize or stack 1–3 rows. Use up to 4 shelves and right-click menus.'
+    title: 'Save a ZIP',
+    body: 'Select two or more items, click Zip and choose where to save it.'
   }
 ]
 
@@ -428,15 +428,15 @@ export function Settings({
         <div className="seg" role="group" aria-label="Default sort">
           {(['added', 'name', 'type', 'size'] as SortMode[]).map(mode => (
             <button key={mode} aria-pressed={preferences.sortBy === mode} onClick={() => onUpdate({ sortBy: mode })}>
-              {mode === 'added' ? 'Added' : mode === 'name' ? 'Name' : mode === 'type' ? 'Type' : 'Size'}
+              {mode === 'added' ? 'Manual' : mode === 'name' ? 'Name' : mode === 'type' ? 'Type' : 'Size'}
             </button>
           ))}
         </div>
       </div>
 
       <div className="setting-row">
-        <span className="setting-label">Auto-clear idle</span>
-        <div className="seg" role="group" aria-label="Auto-clear idle">
+        <span className="setting-label">Clear all shelves after inactivity</span>
+        <div className="seg" role="group" aria-label="Clear all shelves after inactivity">
           {idleChoices.map(choice => (
             <button
               key={choice.value}
@@ -451,7 +451,7 @@ export function Settings({
 
       <div className="switch-grid cols-3">
         <label className="switch-cell">
-          <span>On top</span>
+          <span>Always on top</span>
           <button
             className="toggle"
             role="switch"
@@ -461,7 +461,7 @@ export function Settings({
           />
         </label>
         <label className="switch-cell">
-          <span>Hide blur</span>
+          <span>Hide when I switch apps</span>
           <button
             className="toggle"
             role="switch"
@@ -471,7 +471,7 @@ export function Settings({
           />
         </label>
         <label className="switch-cell">
-          <span>Confirm</span>
+          <span>Ask before clearing</span>
           <button
             className="toggle"
             role="switch"
@@ -485,7 +485,7 @@ export function Settings({
 
     {tab === 'shelves' && <div className="settings-body" key="shelves">
       <div className="setting-row">
-        <span className="setting-label">Toggle shortcut</span>
+        <span className="setting-label">Show or hide shelf</span>
         <div className="shortcut-box">
           <button
             className="chip-btn"
@@ -503,7 +503,7 @@ export function Settings({
           </button>
         </div>
       </div>
-      {!shortcutActive && <p className="settings-note">Shortcut unavailable in system. Click the tray icon or choose another chord.</p>}
+      {!shortcutActive && <p className="settings-note">That shortcut is unavailable. Try another one or click the tray icon.</p>}
 
       <div className="setting-row">
         <span className="setting-label">Shelves ({shelves.length}/4)</span>
@@ -550,13 +550,13 @@ export function Settings({
       </div>
 
       <div className="info-card">
-        <strong>Tip:</strong> Switch shelves anytime with <strong>Ctrl+1–4</strong>. Right-click any item to move it to another shelf, copy its filename, or reorder it.
+        Use <strong>Ctrl+1</strong> through <strong>Ctrl+4</strong> to switch shelves. Right-click a file to move it between shelves.
       </div>
     </div>}
 
     {tab === 'guide' && <div className="settings-body" key="guide">
       <p className="guide-lead">
-        DropShelf holds references to files from different folders so you can hand them off together. Original files stay where you found them.
+        Adding a file to the shelf leaves it in its original folder.
       </p>
 
       <div className="guide-grid">
@@ -574,16 +574,16 @@ export function Settings({
       <div className="shortcut-grid" aria-label="Shortcut reference">
         <span><b>Space</b>Quick Look</span>
         <span><b>Ctrl+O / V</b>Add or paste</span>
-        <span><b>Ctrl+F</b>Filter &amp; types</span>
+        <span><b>Ctrl+F</b>Filter files</span>
         <span><b>Alt+←/→</b>Reorder item</span>
         <span><b>Ctrl+C</b>Copy paths</span>
         <span><b>Ctrl+Z / Y</b>Undo &amp; redo</span>
         <span><b>Ctrl+P</b>Pin on top</span>
-        <span><b>Ctrl+1–4</b>Switch shelf</span>
+        <span><b>Ctrl+1–4</b>Switch shelves</span>
       </div>
 
       <div className="info-card">
-        <strong>Privacy &amp; Safety:</strong> Nothing is copied when added, and Remove/Clear never delete files on disk. Only UI settings are stored locally; file paths stay in memory until you quit.
+        <strong>Remove</strong> and <strong>Clear</strong> only affect the shelf. Closing the window hides it. Quitting empties every shelf.
       </div>
     </div>}
   </section>
