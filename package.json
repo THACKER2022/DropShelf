@@ -1,0 +1,30 @@
+{
+  "name": "dropshelf",
+  "productName": "DropShelf",
+  "version": "0.1.0-dev.0",
+  "private": true,
+  "type": "module",
+  "description": "A floating shelf for files in transit.",
+  "main": "dist/main.cjs",
+  "engines": { "node": ">=24.12.0" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && electron .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs",
+    "check": "npm run typecheck && npm test && npm run build",
+    "package:win": "node scripts/package-win.mjs"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.9.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "electron": "^45.8.2",
+    "esbuild": "^0.28.2",
+    "typescript": "~5.9.3"
+  }
+}

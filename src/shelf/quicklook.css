@@ -1,0 +1,147 @@
+.peek {
+  margin: 0 calc(10px * var(--s));
+  padding: calc(10px * var(--s)) calc(12px * var(--s));
+  border-radius: var(--inner-radius);
+  background: var(--panel);
+  box-shadow: inset 0 1px 0 var(--edge), inset 0 0 0 1px var(--panel-line);
+  display: flex;
+  flex-direction: column;
+  gap: calc(8px * var(--s));
+  min-height: 0;
+  overflow: hidden;
+  animation: panel-enter 170ms var(--ease) both;
+}
+.peek-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(8px * var(--s));
+  min-width: 0;
+}
+.peek-title {
+  font-size: calc(13px * var(--s));
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.peek-head-right {
+  display: flex;
+  align-items: center;
+  gap: calc(7px * var(--s));
+  flex-shrink: 0;
+}
+.peek-meta {
+  font-size: calc(10.5px * var(--s));
+  color: var(--dim);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.peek-pager {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(2px * var(--s));
+  padding: calc(1px * var(--s)) calc(3px * var(--s));
+  border-radius: calc(6px * var(--s));
+  background: var(--track);
+  border: 1px solid var(--panel-line);
+  font-size: calc(10.5px * var(--s));
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+.shelf .peek-pager button {
+  width: calc(17px * var(--s));
+  height: calc(17px * var(--s));
+  display: grid;
+  place-items: center;
+  font-size: calc(13px * var(--s));
+  line-height: 1;
+  border-radius: calc(4px * var(--s));
+  color: var(--ink);
+}
+.shelf .peek-pager button:hover { background: var(--hover) }
+.peek-body {
+  flex: 1;
+  min-height: 0;
+  border-radius: calc(8px * var(--s));
+  background: var(--track);
+  box-shadow: inset 0 1px 2px #0002;
+  padding: calc(10px * var(--s));
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scrollbar-width: thin;
+  scrollbar-color: var(--shade) transparent;
+}
+.peek-body:has(.peek-image) {
+  overflow: hidden;
+}
+.peek-image {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+  border-radius: calc(5px * var(--s));
+  box-shadow: 0 2px 10px #0005;
+}
+.peek-text {
+  flex: 1;
+  min-width: 0;
+  min-height: 100%;
+  width: 100%;
+  margin: 0;
+  font: calc(11px * var(--s))/1.45 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  align-self: flex-start;
+  user-select: text;
+}
+.peek-folder {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: calc(6px * var(--s));
+}
+.peek-folder-head {
+  font-size: calc(11px * var(--s));
+  color: var(--dim);
+}
+.peek-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(4px * var(--s));
+}
+.peek-chip {
+  padding: calc(3px * var(--s)) calc(7px * var(--s));
+  border-radius: calc(5px * var(--s));
+  background: var(--seg-active);
+  color: var(--ink);
+  font-size: calc(11px * var(--s));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.peek-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(10px * var(--s));
+  color: var(--dim);
+  font-size: calc(11.5px * var(--s));
+  text-align: center;
+}
+.peek-badge {
+  font-size: calc(10.5px * var(--s));
+  color: var(--dim);
+  text-align: right;
+}
